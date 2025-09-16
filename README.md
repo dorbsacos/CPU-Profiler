@@ -61,7 +61,7 @@ A lightweight **in-kernel profiler** that hooks into the Linux scheduler to trac
 
 ---
 
-## Implementation Highlights
+## Implementation Pointers
 - **Entry handler**: captures the *previous* task from `regs->si` (x86-64 arg convention).  
 - **Return handler**: captures the *next* task from `regs_return_value`.  
 - **Context switch detection**: increments counters only if `prev_pid != next_pid` and `prev_pid != 0` (idle excluded).  
@@ -71,7 +71,7 @@ A lightweight **in-kernel profiler** that hooks into the Linux scheduler to trac
 
 ---
 
-## Demo
+## Demo Test
 Run a CPU stress test (e.g., with [stress-ng](https://man7.org/linux/man-pages/man1/stress-ng.1.html)) and observe `/proc/perftop`:
 
 ```bash
